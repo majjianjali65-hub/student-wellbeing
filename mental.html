@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mental Health – Student Wellbeing</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ===== Dark Floating Symbols ===== */
+    .floating-symbols {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .floating-symbols span {
+      position: absolute;
+      font-size: 20px;
+      color: #333;
+      opacity: 0.1;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      50% { opacity: 0.2; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: #008b8b; /* Changed to deep aqua */
+      color: #fff;
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 { font-size: 3em; margin-bottom: 10px; }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      background: #ffffff;
+      padding: 15px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #31708f;
+      font-weight: bold;
+    }
+    nav a:hover { color: #a3d2ca; }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    h2, h3 { color: #31708f; }
+
+    .card {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background: #31708f;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      margin: 6px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #a3d2ca;
+      transform: scale(1.05);
+    }
+
+    select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+    }
+
+    #breathingText, #moodResult, #affirmation, #reliefText {
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #31708f;
+      margin-top: 10px;
+    }
+
+    ul {
+      text-align: left;
+      padding-left: 20px;
+    }
+
+    .note {
+      font-style: italic;
+      color: #555;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== Floating Symbols ===== -->
+<div class="floating-symbols" id="floatingSymbols"></div>
+
+<header>
+  <h1>Student Wellbeing</h1>
+  <p>Your mental health matters 🌸</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="study.html">Study</a>
+  <a href="productivity.html">Productivity</a>
+  <a href="mental.html">Mental Health</a>
+  <a href="reminders.html">Reminders</a>
+  <a href="about.html">About</a>
+</nav>
+
+<main>
+  <h2>Mental Health</h2>
+  <p>Relax your mind. Care for yourself. Stay strong.</p>
+
+  <!-- Mood Tracker -->
+  <div class="card">
+    <h3>😊 Mood Tracker</h3>
+    <select id="moodSelect">
+      <option value="">Select your mood</option>
+      <option>Happy 😊</option>
+      <option>Calm 😌</option>
+      <option>Stressed 😟</option>
+      <option>Sad 😔</option>
+      <option>Motivated 💪</option>
+    </select><br>
+    <button onclick="saveMood()">Save Mood</button>
+    <p id="moodResult"></p>
+  </div>
+
+  <!-- Breathing Exercise -->
+  <div class="card">
+    <h3>🫁 Breathing Exercise</h3>
+    <p id="breathingText">Click start and follow the steps</p>
+    <button onclick="startBreathing()">Start Breathing</button>
+  </div>
+
+  <!-- Stress Relief -->
+  <div class="card">
+    <h3>🌼 Stress Relief Actions</h3>
+    <button onclick="showRelief('music')">🎵 Listen to Music</button>
+    <button onclick="showRelief('walk')">🚶 Go for a Walk</button>
+    <button onclick="showRelief('water')">💧 Drink Water</button>
+    <p id="reliefText"></p>
+  </div>
+
+  <!-- Affirmations -->
+  <div class="card">
+    <h3>✨ Positive Affirmation</h3>
+    <button onclick="showAffirmation()">Show Affirmation</button>
+    <p id="affirmation"></p>
+  </div>
+
+  <!-- Self Care Tips -->
+  <div class="card">
+    <h3>💖 Self-Care Tips</h3>
+    <ul>
+      <li>Sleep at least 7–8 hours</li>
+      <li>Take breaks between study sessions</li>
+      <li>Talk to someone you trust</li>
+      <li>Limit screen time before sleep</li>
+    </ul>
+  </div>
+
+  <p class="note">You are doing your best, and that is enough 🌈</p>
+</main>
+
+<script>
+  // ===== Floating Symbols =====
+  const symbols = ["🌸","🫁","💖","😊","💡","📝","🎯","🌿","🧘","☀️"];
+  const container = document.getElementById('floatingSymbols');
+
+  for(let i=0; i<25; i++){
+    const span = document.createElement('span');
+    span.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    span.style.left = Math.random()*100 + "%";
+    span.style.fontSize = (15 + Math.random()*25) + "px"; // 15px to 40px
+    span.style.animationDuration = (10 + Math.random()*15) + "s"; // 10s to 25s
+    span.style.opacity = 0.05 + Math.random()*0.2; // 0.05 to 0.25
+    container.appendChild(span);
+  }
+
+  // Mood tracker
+  function saveMood() {
+    const mood = document.getElementById("moodSelect").value;
+    document.getElementById("moodResult").textContent =
+      mood ? `Today's mood: ${mood}` : "Please select a mood";
+  }
+
+  // Breathing exercise
+  function startBreathing() {
+    const text = document.getElementById("breathingText");
+    text.textContent = "Inhale... (4s)";
+    setTimeout(() => text.textContent = "Hold... (4s)", 4000);
+    setTimeout(() => text.textContent = "Exhale... (6s)", 8000);
+    setTimeout(() => text.textContent = "Great job! 😊", 14000);
+  }
+
+  // Stress relief
+  function showRelief(type) {
+    const msg = {
+      music: "Play your favorite calm music 🎧",
+      walk: "A short walk can refresh your mind 🌿",
+      water: "Hydration helps reduce stress 💙"
+    };
+    document.getElementById("reliefText").textContent = msg[type];
+  }
+
+  // Affirmations
+  const affirmations = [
+    "I am calm and focused.",
+    "I believe in myself.",
+    "This feeling will pass.",
+    "I am stronger than I think.",
+    "I deserve peace and rest."
+  ];
+
+  function showAffirmation() {
+    const random = affirmations[Math.floor(Math.random() * affirmations.length)];
+    document.getElementById("affirmation").textContent = random;
+  }
+</script>
+
+</body>
+</html>

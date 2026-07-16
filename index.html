@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Wellbeing – Home</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Floating symbols */
+    .floating-symbol {
+      position: fixed;
+      font-size: 26px;
+      opacity: 0.3;
+      animation: floatAnim linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatAnim {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    /* HEADER */
+    header {
+      background: #007f7f;
+      color: white;
+      padding: 60px 20px 50px; /* More top padding for emphasis */
+      border-bottom: 3px solid #005f5f;
+      position: relative;
+      z-index: 1;
+      text-align: center; /* Center text */
+      box-shadow: 0 4px 15px rgba(0, 127, 127, 0.6); /* subtle glow */
+    }
+
+    header h1 {
+      font-size: 3.6em;
+      font-weight: 900;
+      margin: 0 0 12px 0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+      font-family: 'Segoe UI Black', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    header p {
+      font-size: 1.4em;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+      font-style: italic;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      background: white;
+      padding: 15px 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #007f7f;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #005f5f;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .daily-thought,
+    #quick-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .daily-thought {
+      text-align: center;
+    }
+
+    .daily-tip {
+      background: #f0f4f8;
+      padding: 25px;
+      border-radius: 10px;
+      border-left: 6px solid #007f7f;
+      margin-bottom: 30px;
+    }
+
+    .quick-start {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .quick-start button {
+      background: #007f7f;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .quick-start button:hover {
+      background: #005f5f;
+      transform: scale(1.05);
+    }
+
+    p.italic {
+      text-align: center;
+      font-style: italic;
+      color: #555;
+    }
+
+    .welcome {
+      text-align: center;
+      background: #e6f7f7;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      border-left: 6px solid #007f7f;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating symbols -->
+  <div class="floating-symbol" style="left:10%; animation-duration:14s;">🌱</div>
+  <div class="floating-symbol" style="left:30%; animation-duration:18s;">📚</div>
+  <div class="floating-symbol" style="left:50%; animation-duration:12s;">🧠</div>
+  <div class="floating-symbol" style="left:70%; animation-duration:20s;">💡</div>
+  <div class="floating-symbol" style="left:85%; animation-duration:16s;">🧘</div>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Student Wellbeing</h1>
+    <p>Focus, relax, and achieve your goals every day!</p>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="study.html">Study</a>
+    <a href="productivity.html">Productivity</a>
+    <a href="mental.html">Mental Health</a>
+    <a href="reminders.html">Reminders</a>
+    <a href="about.html">About</a>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+    <div class="welcome">
+      <h2>🎓 Welcome Students!</h2>
+      <p>
+        Your wellbeing matters. Stay focused, stay calm, and grow stronger every day.
+        This platform is here to support your learning and mental health journey 🌱
+      </p>
+    </div>
+
+    <div class="daily-thought">
+      <h3>Daily Thought 🌱</h3>
+      <p>“A calm mind is the key to a sharp memory and better learning.”</p>
+    </div>
+
+    <div class="daily-tip">
+      <h4>💡 Tip of the Day</h4>
+      <ul>
+        <li>Take 5 minutes to stretch between study sessions.</li>
+        <li>Drink water regularly.</li>
+        <li>Review notes daily.</li>
+        <li>Breathe deeply before exams.</li>
+      </ul>
+    </div>
+
+    <h3>Quick Start</h3>
+
+    <div class="quick-start">
+      <button id="btn-study">📚 Start Revision</button>
+      <button id="btn-relax">🧘 Relax Mind</button>
+      <button id="btn-reminder">⏰ Set Reminder</button>
+    </div>
+
+    <div id="quick-content" style="display: none"></div>
+
+    <p class="italic">
+      Remember: Small daily steps lead to big achievements! 🚀
+    </p>
+  </main>
+
+  <script>
+    const contentBox = document.getElementById("quick-content");
+
+    document.getElementById("btn-study").onclick = () => {
+      contentBox.style.display = "block";
+      contentBox.innerHTML = `
+      <h3>📚 Study Mode</h3>
+      <p>
+        ✔ Study for 25 minutes<br />
+        ✔ Take 5-minute breaks<br />
+        ✔ Revise notes<br />
+        ✔ Practice questions
+      </p>`;
+    };
+
+    document.getElementById("btn-relax").onclick = () => {
+      contentBox.style.display = "block";
+      contentBox.innerHTML = `
+      <h3>🧘 Relax Your Mind</h3>
+      <p>
+        🌿 Deep breathing for 2 minutes<br />
+        🌿 Close your eyes<br />
+        🌿 Stretch your body
+      </p>`;
+    };
+
+    document.getElementById("btn-reminder").onclick = () => {
+      contentBox.style.display = "block";
+      contentBox.innerHTML = `
+      <h3>⏰ Reminder Set</h3>
+      <p>
+        ✔ Study break in 25 minutes<br />
+        ✔ Drink water<br />
+        ✔ Stand and stretch
+      </p>`;
+    };
+  </script>
+</body>
+</html>

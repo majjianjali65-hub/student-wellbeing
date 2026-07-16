@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reminders – Student Wellbeing</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa; /* Keep your original background */
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* --- Floating Symbols --- */
+    .floating-symbols {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-symbols span {
+      position: absolute;
+      font-size: 3rem;
+      color: #333; /* dark symbols */
+      opacity: 0.1;
+      animation: floatUp 20s linear infinite;
+    }
+
+    .floating-symbols span:nth-child(1) { left: 10%; animation-duration: 18s; }
+    .floating-symbols span:nth-child(2) { left: 25%; animation-duration: 22s; }
+    .floating-symbols span:nth-child(3) { left: 40%; animation-duration: 20s; }
+    .floating-symbols span:nth-child(4) { left: 55%; animation-duration: 24s; }
+    .floating-symbols span:nth-child(5) { left: 70%; animation-duration: 26s; }
+    .floating-symbols span:nth-child(6) { left: 85%; animation-duration: 19s; }
+
+    @keyframes floatUp {
+      from { bottom: -10%; }
+      to { bottom: 110%; }
+    }
+
+    header, nav, main {
+      position: relative; /* keep above floating symbols */
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: #008b8b; /* Changed to deep aqua */
+      color: white;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      background: #ffffff;
+      padding: 15px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #31708f;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #a3d2ca;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    h2, h3 {
+      color: #31708f;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    input, select {
+      padding: 10px;
+      width: 80%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: #31708f;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      margin: 6px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #a3d2ca;
+      transform: scale(1.05);
+    }
+
+    ul {
+      text-align: left;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 1.1em;
+    }
+
+    .note {
+      font-style: italic;
+      color: #555;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating symbols -->
+<div class="floating-symbols">
+  <span>⏰</span>
+  <span>📌</span>
+  <span>📚</span>
+  <span>☕</span>
+  <span>🌙</span>
+  <span>💭</span>
+</div>
+
+<header>
+  <h1>Student Wellbeing</h1>
+  <p>Never forget what matters 📌</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="study.html">Study</a>
+  <a href="productivity.html">Productivity</a>
+  <a href="mental.html">Mental Health</a>
+  <a href="reminders.html">Reminders</a>
+  <a href="about.html">About</a>
+</nav>
+
+<main>
+  <h2>Reminders</h2>
+  <p>Set reminders for study, breaks, and self-care.</p>
+
+  <!-- Add Reminder -->
+  <div class="card">
+    <h3>➕ Add Reminder</h3>
+    <input type="text" id="reminderText" placeholder="Reminder message">
+    <input type="time" id="reminderTime">
+    <select id="reminderType">
+      <option value="Study">📚 Study</option>
+      <option value="Break">☕ Break</option>
+      <option value="Health">💊 Health</option>
+      <option value="Personal">🌸 Personal</option>
+    </select><br>
+    <button onclick="addReminder()">Add Reminder</button>
+  </div>
+
+  <!-- Reminder List -->
+  <div class="card">
+    <h3>📋 Your Reminders</h3>
+    <ul id="reminderList"></ul>
+    <button onclick="clearReminders()">Clear All</button>
+  </div>
+
+  <!-- Quick Reminder Buttons -->
+  <div class="card">
+    <h3>⚡ Quick Reminders</h3>
+    <button onclick="quickReminder('Drink Water 💧')">Drink Water</button>
+    <button onclick="quickReminder('Take a Break ☕')">Take Break</button>
+    <button onclick="quickReminder('Revision Time 📖')">Revision</button>
+  </div>
+
+  <p class="note">Consistency builds success ⏳</p>
+</main>
+
+<!-- Alarm Sound -->
+<audio id="alarmSound" preload="auto">
+  <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+</audio>
+
+<script>
+  // Request permission for notifications
+  if ("Notification" in window) Notification.requestPermission();
+
+  let reminders = JSON.parse(localStorage.getItem("savedReminders") || "[]");
+  const reminderList = document.getElementById("reminderList");
+  const alarmSound = document.getElementById("alarmSound");
+
+  function saveReminders() {
+    localStorage.setItem("savedReminders", JSON.stringify(reminders));
+  }
+
+  function loadReminders() {
+    reminders.forEach(r => {
+      addReminderToDOM(r.text, r.time, r.type);
+      scheduleNotification(r.text, r.time);
+    });
+  }
+
+  function addReminderToDOM(text, time, type) {
+    const li = document.createElement("li");
+    li.textContent = `${time} - ${text} (${type})`;
+    reminderList.appendChild(li);
+  }
+
+  function addReminder() {
+    const text = document.getElementById("reminderText").value;
+    const time = document.getElementById("reminderTime").value;
+    const type = document.getElementById("reminderType").value;
+
+    if (!text || !time) { alert("Enter reminder and time"); return; }
+
+    reminders.push({ text, time, type });
+    saveReminders();
+    addReminderToDOM(text, time, type);
+    scheduleNotification(text, time);
+
+    document.getElementById("reminderText").value = "";
+    document.getElementById("reminderTime").value = "";
+  }
+
+  function clearReminders() {
+    reminders = [];
+    saveReminders();
+    reminderList.innerHTML = "";
+  }
+
+  function quickReminder(message) {
+    const now = new Date();
+    now.setMinutes(now.getMinutes() + 30);
+    const time = now.toTimeString().slice(0,5);
+
+    reminders.push({ text: message, time, type: "Quick" });
+    saveReminders();
+    addReminderToDOM(message, time, "Quick");
+    scheduleNotification(message, time);
+  }
+
+  function scheduleNotification(message, time) {
+    const now = new Date();
+    const [h, m] = time.split(":");
+    const target = new Date();
+    target.setHours(h, m, 0, 0);
+
+    let delay = target - now;
+    if (delay < 0) delay += 24*60*60*1000;
+
+    setTimeout(() => {
+      alarmSound.currentTime = 0;
+      alarmSound.play().catch(()=>{}); // Ensure sound plays even if page just loaded
+      if (Notification.permission === "granted") {
+        new Notification("⏰ Reminder", { body: message });
+      }
+    }, delay);
+  }
+
+  loadReminders();
+</script>
+</body>
+</html>

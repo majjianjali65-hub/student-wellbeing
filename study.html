@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study – Student Wellbeing</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: #008b8b;
+      color: #fff;
+      border-bottom: 2px solid #d0e4f0;
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 { font-size: 3.5em; margin-bottom: 10px; }
+    header p { font-size: 1.2em; }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      background: #ffffff;
+      padding: 15px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #31708f;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover { color: #a3d2ca; }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    h2, h3 { color: #31708f; }
+
+    ul {
+      padding-left: 20px;
+      text-align: left;
+      max-width: 500px;
+      margin: 0 auto 20px auto;
+    }
+
+    .r-steps {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .r-steps button {
+      background: #31708f;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .r-steps button:hover {
+      background: #a3d2ca;
+      transform: scale(1.05);
+    }
+
+    .timer-card {
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .timer-card input[type="number"] {
+      padding: 10px;
+      width: 100px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+    }
+
+    .timer-card button {
+      background: #31708f;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .timer-card button:hover {
+      background: #a3d2ca;
+      transform: scale(1.05);
+    }
+
+    #timer {
+      font-size: 2em;
+      margin: 20px 0;
+      color: #31708f;
+      font-weight: bold;
+    }
+
+    .study-tips {
+      background: #f0f4f8;
+      padding: 25px 20px;
+      border-left: 6px solid #31708f;
+      border-radius: 12px;
+      max-width: 500px;
+      text-align: left;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+    }
+
+    .study-tips h4 {
+      margin-bottom: 15px;
+      color: #31708f;
+    }
+
+    .study-tips ul li {
+      margin-bottom: 10px;
+      font-size: 1.1em;
+    }
+
+    .step-message {
+      margin-top: 15px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #31708f;
+      min-height: 30px;
+    }
+
+    p.italic {
+      font-style: italic;
+      color: #555;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    /* 🌑 DARK FLOATING SYMBOLS BACKGROUND */
+    .floating-symbols {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-symbols span {
+      position: absolute;
+      font-size: 24px;
+      color: rgba(0,0,0,0.25); /* dark symbols */
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      50% { opacity: 0.3; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Random positions and durations for more dynamic effect */
+    .floating-symbols span:nth-child(1) { left: 5%; animation-duration: 20s; }
+    .floating-symbols span:nth-child(2) { left: 15%; animation-duration: 25s; }
+    .floating-symbols span:nth-child(3) { left: 25%; animation-duration: 22s; }
+    .floating-symbols span:nth-child(4) { left: 35%; animation-duration: 28s; }
+    .floating-symbols span:nth-child(5) { left: 45%; animation-duration: 18s; }
+    .floating-symbols span:nth-child(6) { left: 55%; animation-duration: 24s; }
+    .floating-symbols span:nth-child(7) { left: 65%; animation-duration: 26s; }
+    .floating-symbols span:nth-child(8) { left: 75%; animation-duration: 20s; }
+    .floating-symbols span:nth-child(9) { left: 85%; animation-duration: 22s; }
+    .floating-symbols span:nth-child(10){ left: 95%; animation-duration: 27s; }
+    .floating-symbols span:nth-child(11){ left: 10%; animation-duration: 23s; }
+    .floating-symbols span:nth-child(12){ left: 30%; animation-duration: 19s; }
+    .floating-symbols span:nth-child(13){ left: 50%; animation-duration: 21s; }
+    .floating-symbols span:nth-child(14){ left: 70%; animation-duration: 24s; }
+    .floating-symbols span:nth-child(15){ left: 90%; animation-duration: 26s; }
+  </style>
+</head>
+
+<body>
+
+<!-- 🌑 DARKER AND MORE FLOATING SYMBOLS -->
+<div class="floating-symbols">
+  <span>📖</span>
+  <span>✍️</span>
+  <span>🔄</span>
+  <span>💡</span>
+  <span>🚀</span>
+  <span>⏰</span>
+  <span>📚</span>
+  <span>📝</span>
+  <span>🧠</span>
+  <span>📎</span>
+  <span>📌</span>
+  <span>🔖</span>
+  <span>🖊️</span>
+  <span>📅</span>
+  <span>🗂️</span>
+</div>
+
+<header>
+  <h1>Student Wellbeing</h1>
+  <p>Revise smart. Stay calm. Perform better.</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="study.html">Study</a>
+  <a href="productivity.html">Productivity</a>
+  <a href="mental.html">Mental Health</a>
+  <a href="reminders.html">Reminders</a>
+  <a href="about.html">About</a>
+</nav>
+
+<main>
+  <h2>Study</h2>
+  <p>Revise smart. Stay focused. Perform better.</p>
+
+  <div class="r-steps">
+    <button onclick="showStep('read')">Read</button>
+    <button onclick="showStep('recall')">Recall</button>
+    <button onclick="showStep('revise')">Revise</button>
+  </div>
+
+  <div class="step-message" id="stepMessage"></div>
+
+  <div class="timer-card">
+    <h3>Set Study Timer ⏰</h3>
+    <input type="number" id="minutes" placeholder="Minutes">
+    <div>
+      <button onclick="startStudyTimer()">Start</button>
+      <button onclick="pauseStudyTimer()">Pause</button>
+      <button onclick="resetStudyTimer()">Reset</button>
+    </div>
+    <p id="timer">00:00</p>
+  </div>
+
+  <div class="study-tips">
+    <h4>💡 Study Tips</h4>
+    <ul>
+      <li>Use the Pomodoro technique: 25 min study + 5 min break.</li>
+      <li>Keep your desk organized and clutter-free.</li>
+      <li>Take short stretching breaks to refresh your mind.</li>
+      <li>Review your notes daily for better retention.</li>
+    </ul>
+  </div>
+
+  <p class="italic">Small daily steps lead to big achievements! 🚀</p>
+</main>
+
+<script>
+  const alarmSound = new Audio("https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg");
+
+  function showStep(step) {
+    const message = document.getElementById('stepMessage');
+    if(step === 'read') message.textContent = "📖 Read the material actively and carefully.";
+    else if(step === 'recall') message.textContent = "✍️ Recall what you remember without looking.";
+    else if(step === 'revise') message.textContent = "🔄 Revise and correct your notes.";
+  }
+
+  let timerInterval;
+  let timeLeft = 0;
+  const timerDisplay = document.getElementById('timer');
+  const minutesInput = document.getElementById('minutes');
+
+  function updateDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    timerDisplay.textContent =
+      `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+  }
+
+  function startStudyTimer() {
+    const inputMinutes = parseInt(minutesInput.value);
+    if(!isNaN(inputMinutes) && inputMinutes > 0){
+      timeLeft = inputMinutes * 60;
+      updateDisplay();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if(timeLeft <= 0){
+          clearInterval(timerInterval);
+          alarmSound.play();
+          alert("Time's up! Take a short break 😊");
+        } else {
+          timeLeft--;
+          updateDisplay();
+        }
+      }, 1000);
+    } else {
+      alert("Please enter a valid number of minutes.");
+    }
+  }
+
+  function pauseStudyTimer() { clearInterval(timerInterval); }
+  function resetStudyTimer() { clearInterval(timerInterval); timeLeft = 0; updateDisplay(); }
+
+  updateDisplay();
+</script>
+
+</body>
+</html>

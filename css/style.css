@@ -1,0 +1,138 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f4f8fb;
+  color: #333;
+}
+
+/* Header */
+header {
+  background: #6b8fa3;
+  color: white;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header p {
+  margin-top: 5px;
+}
+
+/* Navbar */
+nav {
+  background: #4f7386;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Main content */
+main {
+  max-width: 800px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+/* Buttons */
+button {
+  background: #6b8fa3;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #557786;
+}
+
+input {
+  padding: 6px;
+  margin-right: 5px;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #eef3f7;
+  margin: 8px 0;
+  padding: 8px;
+  border-radius: 5px;
+}
+/* ===== Softer Gradient Header ===== */
+header {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #a3c9f1, #b0d0f5, #a3c9f1); /* Soft pastel blues */
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid #d0e4f8;
+}
+
+/* Optional: subtle text shadow for readability */
+header h1 {
+  font-size: 3em;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2em;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.2);
+}
+
+/* ===== Daily Thought Section with Overlay ===== */
+.daily-thought {
+  background: url('images/daily-thought.jpg') no-repeat center/cover;
+  position: relative;
+  color: #fff;
+  padding: 40px 20px;
+  border-radius: 12px;
+  text-align: center;
+  margin: 30px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  animation: zoomIn 1s ease;
+  overflow: hidden;
+}
+
+/* Add a semi-transparent overlay behind text */
+.daily-thought::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Dark overlay, adjust opacity if needed */
+  z-index: 0;
+  border-radius: 12px;
+}
+
+.daily-thought h3,
+.daily-thought p {
+  position: relative;
+  z-index: 1; /* Ensure text is above overlay */
+}
+
+.daily-thought b {
+  font-size: 1.5em;
+  line-height: 1.6;
+}

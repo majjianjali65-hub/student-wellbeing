@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About – Student Wellbeing</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Floating symbols container */
+    .floating-symbol {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0.2;
+      color: #00bfa5; /* deep aqua tone */
+      animation: float 20s linear infinite;
+      pointer-events: none; /* symbols won't block clicks */
+    }
+
+    /* Float animation with random horizontal movement */
+    @keyframes float {
+      0% { transform: translateY(100vh) translateX(0); }
+      50% { transform: translateY(50vh) translateX(30px); }
+      100% { transform: translateY(-10vh) translateX(-20px); }
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: #008b8b; /* deep aqua */
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2; /* make sure text is above symbols */
+    }
+
+    header p {
+      position: relative;
+      z-index: 2;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      background: #ffffff;
+      padding: 15px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #31708f;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #a3d2ca;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    h2, h3 {
+      color: #31708f;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    ul {
+      text-align: left;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 1.1em;
+    }
+
+    .highlight {
+      color: #31708f;
+      font-weight: bold;
+    }
+
+    .note {
+      font-style: italic;
+      color: #555;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Student Wellbeing</h1>
+  <p>Supporting students beyond academics 🌱</p>
+
+  <!-- Floating symbols -->
+  <div class="floating-symbol" style="top:5%; left:10%;">🌟</div>
+  <div class="floating-symbol" style="top:15%; left:30%;">💡</div>
+  <div class="floating-symbol" style="top:25%; left:50%;">📚</div>
+  <div class="floating-symbol" style="top:35%; left:70%;">🌿</div>
+  <div class="floating-symbol" style="top:45%; left:20%;">⏱</div>
+  <div class="floating-symbol" style="top:55%; left:60%;">🎯</div>
+  <div class="floating-symbol" style="top:65%; left:80%;">📝</div>
+  <div class="floating-symbol" style="top:75%; left:40%;">💖</div>
+  <div class="floating-symbol" style="top:85%; left:15%;">✨</div>
+  <div class="floating-symbol" style="top:95%; left:70%;">🌈</div>
+  <div class="floating-symbol" style="top:20%; left:80%;">🎓</div>
+  <div class="floating-symbol" style="top:50%; left:10%;">🌙</div>
+  <div class="floating-symbol" style="top:60%; left:30%;">🕊️</div>
+  <div class="floating-symbol" style="top:10%; left:50%;">🍀</div>
+  <div class="floating-symbol" style="top:40%; left:90%;">⚡</div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="study.html">Study</a>
+  <a href="productivity.html">Productivity</a>
+  <a href="mental.html">Mental Health</a>
+  <a href="reminders.html">Reminders</a>
+  <a href="about.html">About</a>
+</nav>
+
+<main>
+  <h2>About This Project</h2>
+
+  <div class="card">
+    <h3>🎓 What is Student Wellbeing?</h3>
+    <p>
+      <span class="highlight">Student Wellbeing</span> is a web-based project designed to help students
+      manage their <b>studies, productivity, and mental health</b> in one simple platform.
+    </p>
+    <p>
+      This project encourages healthy study habits, stress management, and
+      balanced daily routines for students.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>🚀 Project Features</h3>
+    <ul>
+      <li>📚 Smart study techniques (3R method)</li>
+      <li>⏱ Focus & study timers</li>
+      <li>🎯 Productivity & task management</li>
+      <li>🌿 Mental health support & breathing exercises</li>
+      <li>⏰ Reminders & notifications</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>💡 Why This Project?</h3>
+    <p>
+      Many students face stress, lack of focus, and poor time management.
+      This project aims to provide <b>simple tools</b> to improve daily student life
+      without overwhelming complexity.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>🛠 Technologies Used</h3>
+    <ul>
+      <li>HTML – Structure</li>
+      <li>CSS – Styling & Layout</li>
+      <li>JavaScript – Interactivity</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🤝 Who Can Use This?</h3>
+    <p>
+      This platform is ideal for:
+    </p>
+    <ul>
+      <li>School students</li>
+      <li>College students</li>
+      <li>Exam aspirants</li>
+      <li>Anyone who wants to improve focus and wellbeing</li>
+    </ul>
+  </div>
+
+  <p class="note">
+    “A healthy mind is the foundation for a successful future.” 🌈
+  </p>
+</main>
+
+</body>
+</html>
